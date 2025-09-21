@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adena</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body class="bg-white">
+
+  
+  <header class="w-full border-b sticky top-0 z-50 bg-white">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+      <div class="text-2xl font-serif">Adena</div>
+      <nav class="flex space-x-8 text-sm font-medium">
+        <a href="#" class="flex items-center gap-1 hover:text-gray-600">Home <i class="ri-arrow-down-s-line"></i></a>
+        <a href="#" class="flex items-center gap-1 text-[#7c6c48]">Shop <i class="ri-arrow-down-s-line"></i></a>
+        <a href="#" class="flex items-center gap-1 hover:text-gray-600">Product <i class="ri-arrow-down-s-line"></i></a>
+        <a href="#" class="flex items-center gap-1 hover:text-gray-600">Blog <i class="ri-arrow-down-s-line"></i></a>
+        <a href="#" class="flex items-center gap-1 hover:text-gray-600">Featured <i class="ri-arrow-down-s-line"></i></a>
+      </nav>
+      <div class="flex items-center space-x-6 text-xl">
+        <button><i class="ri-search-line"></i></button>
+        <button><i class="ri-user-line"></i></button>
+        <div class="relative">
+          <i class="ri-heart-line"></i>
+          <span class="absolute -top-2 -right-2 bg-[#7c6c48] text-white text-xs rounded-full px-1">0</span>
+        </div>
+        
+        <div class="relative cursor-pointer" onclick="toggleCart()">
+          <i class="ri-shopping-bag-line"></i>
+          <span id="cart-count" class="absolute -top-2 -right-2 bg-[#7c6c48] text-white text-xs rounded-full px-1">0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  
+  <div class="max-w-7xl mx-auto px-6 py-10 grid grid-cols-1 md:grid-cols-4 gap-10">
+
+    
+    <aside class="space-y-6">
+      <div>
+        <h3 class="font-semibold flex justify-between items-center cursor-pointer">Collection <i class="ri-arrow-down-s-line"></i></h3>
+        <ul class="mt-2 text-sm space-y-1 text-gray-700">
+          <li>Earring (8)</li>
+          <li>Necklace (6)</li>
+          <li>Rings (3)</li>
+          <li>Bracelets (17)</li>
+          <li class="text-black font-medium">+ View more</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-semibold flex justify-between items-center cursor-pointer">Availability <i class="ri-arrow-down-s-line"></i></h3>
+        <ul class="mt-2 text-sm text-gray-700 space-y-1">
+          <li>In stock (17)</li>
+          <li>Out of stock (1)</li>
+        </ul>
+      </div>
+      
+      <div>
+        <h3 class="font-semibold flex justify-between items-center cursor-pointer">
+          Price <i class="ri-arrow-down-s-line"></i>
+        </h3>
+        <div class="mt-4">
+          <input type="range" id="minPrice" min="0" max="100" value="0" class="w-full accent-[#7c6c48]">
+          <input type="range" id="maxPrice" min="0" max="100" value="86" class="w-full accent-[#7c6c48] mt-2">
+          <p class="mt-2 text-sm">
+            Price : <span id="price-min" class="text-red-500">$0.00</span> —
+            <span id="price-max" class="text-red-500">$86.00</span>
+          </p>
+        </div>
+      </div>
+      
+      <div>
+        <h3 class="font-semibold flex justify-between items-center cursor-pointer">Color <i class="ri-arrow-down-s-line"></i></h3>
+        <div class="flex gap-3 mt-2">
+          <span class="w-6 h-6 bg-yellow-700 rounded-full border"></span>
+          <span class="w-6 h-6 bg-gray-200 rounded-full border"></span>
+          <span class="w-6 h-6 bg-gray-400 rounded-full border"></span>
+          <span class="w-6 h-6 bg-yellow-300 rounded-full border"></span>
+          <span class="w-6 h-6 bg-green-200 rounded-full border"></span>
+        </div>
+      </div>
+    </aside>
+
+    
+    <main class="md:col-span-3">
+      <div class="flex justify-between items-center mb-6">
+        <select class="border px-3 py-2 text-sm">
+          <option>Alphabetically, A-Z ▼</option>
+        </select>
+      </div>
+
+      
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+      
+    </main>
+  </div>
+
+  
+  <div id="overlay" class="fixed inset-0 bg-black/40 hidden" onclick="toggleCart()"></div>
+
+  
+  <div id="cartDrawer" class="fixed top-0 right-0 w-80 h-full bg-white shadow-lg transform translate-x-full transition-transform duration-500 z-50 flex flex-col">
+    <div class="flex justify-between items-center border-b p-4">
+      <h2 class="text-lg font-semibold">Your Cart</h2>
+      <button onclick="toggleCart()" class="text-gray-600 hover:text-black"><i class="ri-close-line text-2xl"></i></button>
+    </div>
+    <div id="cart-items" class="p-4 space-y-4 flex-1 overflow-y-auto"></div>
+    <div class="border-t p-4">
+      <div class="flex justify-between font-semibold mb-3">
+        <span>Total:</span>
+        <span id="cart-total">$0.00</span>
+      </div>
+      <button class="w-full bg-black text-white py-2 rounded hover:bg-[#7c6c48] transition">Checkout</button>
+    </div>
+  </div>
+
+  
+  <footer class="border-t bg-white mt-12">
+    <div class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-4 gap-10">
+      <div class="md:col-span-1">
+        <h3 class="text-xl font-bold mb-4">NEWSLETTER SIGN-UP</h3>
+        <p class="text-gray-600 mb-4">Get insider information about exclusive offers, events and more.</p>
+        <div class="flex border-b">
+          <input type="email" placeholder="Email address..." class="flex-1 px-2 py-2 focus:outline-none text-sm">
+          <button class="px-4 border-l hover:bg-[#7c6c48] hover:text-white transition">SIGN UP</button>
+        </div>
+      </div>
+      <div>
+        <h3 class="font-bold mb-4">ABOUT US</h3>
+        <ul class="space-y-2 text-sm text-gray-700">
+          <li><a href="#" class="hover:underline">Our Shops</a></li>
+          <li><a href="#" class="hover:underline">Contact</a></li>
+          <li><a href="#" class="hover:underline">Artists</a></li>
+          <li><a href="#" class="hover:underline">Local Giving</a></li>
+          <li><a href="#" class="hover:underline">Press</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-bold mb-4">CATEGORIES</h3>
+        <ul class="space-y-2 text-sm text-gray-700">
+          <li><a href="#" class="hover:underline">New In</a></li>
+          <li><a href="#" class="hover:underline">Earrings</a></li>
+          <li><a href="#" class="hover:underline">Rings</a></li>
+          <li><a href="#" class="hover:underline">Necklace</a></li>
+          <li><a href="#" class="hover:underline">Bracelets</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-bold mb-4">INFORMATION</h3>
+        <ul class="space-y-2 text-sm text-gray-700">
+          <li><a href="#" class="hover:underline">Faq</a></li>
+          <li><a href="#" class="hover:underline">Size guide</a></li>
+          <li><a href="#" class="hover:underline">Shipping</a></li>
+          <li><a href="#" class="hover:underline">Order status</a></li>
+          <li><a href="#" class="hover:underline">Exchanges</a></li>
+        </ul>
+      </div>
+    </div>
+    <button onclick="window.scrollTo({top:0,behavior:'smooth'})"
+            class="fixed bottom-6 right-6 w-10 h-10 rounded bg-[#7c6c48] text-white flex items-center justify-center shadow hover:bg-black transition">
+      <i class="ri-arrow-up-line"></i>
+    </button>
+  </footer>
+
+  <script src="./src/main.js"></script>
+</body>
+</html>
